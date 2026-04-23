@@ -1,0 +1,16 @@
+.build/
+dist/
+logs/
+.tmp/
+
+# 引擎内部资源（只读，非项目代码）
+engine-docs/
+examples/
+templates/
+urhox-libs/
+schemas/
+lua-tools/
+.emmylua/
+.claude/
+.agent/
+.project/

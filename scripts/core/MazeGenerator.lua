@@ -102,6 +102,24 @@ local function EnsureEntranceConnectivity(grid, entrance)
     end
 end
 
+--- 清除圆心周围所有墙壁（包括直接相邻和对角线格子）
+--- 确保圆心区域完全畅通
+local function ClearCenterWalls(grid)
+    local cx, cy = grid.centerX, grid.centerY
+    -- 清除圆心周围 3x3 区域内所有墙壁
+    for dy = -1, 1 do
+        for dx = -1, 1 do
+            if dx ~= 0 or dy ~= 0 then
+                local nx, ny = cx + dx, cy + dy
+                if CircularGrid.IsInBounds(grid, nx, ny)
+                   and grid.cells[ny][nx] == CircularGrid.WALL then
+                    grid.cells[ny][nx] = CircularGrid.EMPTY
+                end
+            end
+        end
+    end
+end
+
 --- 生成圆形迷宫
 ---@param radius number 半径
 ---@param wallRatio number 墙壁比例 (0.0~0.5)
@@ -131,6 +149,9 @@ function MazeGenerator.Generate(radius, wallRatio, seed)
 
     -- 放置墙壁
     PlaceWalls(grid, wallRatio)
+
+    -- 清除圆心周围所有墙体（确保圆心可从各方向到达）
+    ClearCenterWalls(grid)
 
     -- 保证每个入口至少有 2 个可行走邻居
     EnsureEntranceConnectivity(grid, grid.entranceA)
